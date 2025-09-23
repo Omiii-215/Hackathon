@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
@@ -8,6 +8,11 @@ import { Play, Upload, CheckCircle, Clock, ArrowLeft, BarChart3, Target, Trophy,
 export function TrainingModules() {
   const [selectedSport, setSelectedSport] = useState<string | null>(null);
   const [selectedModule, setSelectedModule] = useState<any>(null);
+
+  // Assignment upload state
+  const [assignmentFile, setAssignmentFile] = useState<File | null>(null);
+  const [assignmentCompleted, setAssignmentCompleted] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   // Simplified sports data
   const sports = useMemo(() => [
@@ -99,7 +104,11 @@ export function TrainingModules() {
             <Button 
               variant="ghost" 
               size="sm" 
-              onClick={() => setSelectedModule(null)}
+              onClick={() => {
+                setSelectedModule(null);
+                setAssignmentFile(null);
+                setAssignmentCompleted(false);
+              }}
               className="text-white hover:bg-white/20 p-2 transition-colors duration-200"
             >
               <ArrowLeft className="w-5 h-5" />
@@ -180,11 +189,45 @@ export function TrainingModules() {
                   </p>
                 </div>
               </div>
-
-              <Button className="w-full bg-athlete-green hover:bg-athlete-green-dark text-white transition-all duration-200 hover:shadow-md">
-                <Upload className="w-4 h-4 mr-2" />
-                Upload Assignment
-              </Button>
+              
+              {/* Assignment Upload Button & Preview */}
+              <div className="space-y-2">
+                <input
+                  type="file"
+                  accept="video/*"
+                  style={{ display: "none" }}
+                  ref={inputRef}
+                  onChange={e => {
+                    const file = e.target.files?.[0];
+                    if (file && file.type.startsWith("video/")) {
+                      setAssignmentFile(file);
+                      setAssignmentCompleted(true);
+                    }
+                  }}
+                />
+                <Button
+                  className={`w-full bg-athlete-green hover:bg-athlete-green-dark text-white transition-all duration-200 hover:shadow-md ${assignmentCompleted ? "opacity-70 cursor-not-allowed" : ""}`}
+                  onClick={() => inputRef.current?.click()}
+                  disabled={assignmentCompleted}
+                >
+                  <Upload className="w-4 h-4 mr-2" />
+                  {assignmentCompleted ? "Assignment Uploaded" : "Upload Assignment"}
+                </Button>
+                {assignmentFile && (
+                  <div className="mt-2">
+                    <div className="text-sm text-athlete-green font-medium">
+                      <CheckCircle className="inline w-4 h-4 mr-1" />
+                      {assignmentFile.name}
+                    </div>
+                    <video
+                      src={URL.createObjectURL(assignmentFile)}
+                      width={220}
+                      controls
+                      className="rounded-lg mt-2 border"
+                    />
+                  </div>
+                )}
+              </div>
             </CardContent>
           </Card>
         </div>
