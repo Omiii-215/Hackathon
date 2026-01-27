@@ -1,7 +1,7 @@
 
-  ## Khel Connect - A Mobile Application for Athletes
+  # Khel Connect - A Mobile Application for Athletes
 
- # 1. Introduction: The Problem We Are Solving
+ ## 1. Introduction: The Problem We Are Solving
 
 Sports has always been more than competition — it reflects human potential, discipline, and resilience. Yet, despite the talent pool across nations like India, Africa, Southeast Asia, and other emerging markets, athletes are often limited not by their ability, but by the lack of structured training, performance monitoring, and scientific evaluation.
 
@@ -37,7 +37,7 @@ Nations with AI-powered sports science (USA, China, UK, Australia) dominate comp
 
 Emerging nations cannot keep up unless they leapfrog directly to AI-first sports development.
 
-# 2. Our Vision
+## 2. Our Vision
 
 We envision a next-generation sports ecosystem powered by AI, movement science, and mobile-first technology that transforms how athletes train, how coaches support them, and how federations select talent.
 
@@ -51,7 +51,7 @@ Governments and federations build talent pipelines with transparency and trust.
 
 Long-term, we aim to democratize access to elite-level training for every athlete, regardless of geography, background, or financial resources.
 
-# 3. Core Features of the Platform 
+## 3. Core Features of the Platform 
 
 For Athletes
 
@@ -89,7 +89,7 @@ Every athlete’s performance is logged, reducing bias.
 Nationwide Rollout Potential
 Collect anonymized insights to shape national training policies.
 
-# 4. AI Modules
+## 4. AI Modules
 
 Pose Estimation & Movement Analysis
 
@@ -115,7 +115,7 @@ Video Summarization for Coaches
 
 AI generates short clips of athlete’s best/worst performances.
 
-# 5. Tech Stack
+## 5. Tech Stack
 Frontend (Mobile App)
 
 React Native (cross-platform).
@@ -154,7 +154,7 @@ Git + GitHub.
 
 Cursor / VS Code for dev.
 
-# 6. Implementation Methodology (Full App)
+## 6. Implementation Methodology (Full App)
 Step 1: Research & Requirement Gathering
 
 Conduct surveys with athletes, coaches, federations.
@@ -209,7 +209,7 @@ Deploy models on Vertex AI.
 
 Build national-level dashboards.
 
-# 7. Future Roadmap
+## 7. Future Roadmap
 
 Predictive Analytics: Forecast athlete performance trends.
 
@@ -219,7 +219,7 @@ Wearable Integration: Sync with smartwatches, fitness bands.
 
 Global Federation Collaboration: Share data with Olympic committees, FIFA, ICC.
 
-# 8. Business & Impact Model
+## 8. Business & Impact Model
 Monetization
 
 Freemium Model for Athletes
@@ -248,7 +248,7 @@ For Governments: Transparent, scalable athlete selection.
 
 For Society: Rise in participation, better health, national pride.
 
-# 9. Why This Project Matters
+## 9. Why This Project Matters
 
 Sports has the power to inspire nations. But raw passion alone cannot win medals — it needs to be backed by science, data, and AI.
 
@@ -261,7 +261,7 @@ Allowing coaches to focus on strategy while AI handles repetitive analysis.
 
 Helping governments discover hidden talent before it’s too late.
 
-# 10. Long-Term Vision
+## 10. Long-Term Vision
 
 2025–2026: National pilot in India with 10,000 athletes.
 
@@ -271,7 +271,7 @@ Helping governments discover hidden talent before it’s too late.
 
 2030: Recognized as the “Operating System for Sports” globally.
 
-# 11. Conclusion
+## 11. Conclusion
 
 This is not just an app.
 This is the future of sports training and governance.
@@ -280,7 +280,7 @@ With AI-powered movement verification, predictive analytics, and scalable infras
 
 The journey starts here.
 
-  ## Running the code into your Local venv
+  # Running the code into your Local venv
 
   Run `npm i` to install the dependencies.
 
